@@ -1,0 +1,65 @@
+........                                                                 [100%]
+8 passed in 0.84s
+{
+  "seeds": 40,
+  "training_pairs": 1800,
+  "alignment_pairs": 600,
+  "geometry_test_pairs": 600,
+  "closed_loop_trials_per_seed": 80,
+  "steps": 70,
+  "initial_rmse": 0.0009070798996303336,
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "python": "3.13.5",
+  "alphas": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "kappas": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "calibration_budget": 32
+}
+{'view': 30, 'alpha': 0.25, 'probe_cross': np.float64(0.0021463060713157065), 'probe_other_sq': np.float64(0.002463193359403942), 'predicted_mse_gain': np.float64(-0.001390040323746089), 'predicted': 'frozen', 'observed': 'frozen', 'agreement': True, 'frozen_rmse': np.float64(0.020780297476008187), 'full_rmse': np.float64(0.053219697642778965), 'diagnostic_grid_gain': np.float64(0.2), 'diagnostic_grid_rmse': np.float64(0.014733305495770102)}
+{'view': 30, 'alpha': 0.5, 'probe_cross': np.float64(0.0021463060713157065), 'probe_other_sq': np.float64(0.002463193359403942), 'predicted_mse_gain': np.float64(-0.00031688728808823563), 'predicted': 'frozen', 'observed': 'frozen', 'agreement': True, 'frozen_rmse': np.float64(0.036460029963178806), 'full_rmse': np.float64(0.04316218387447081), 'diagnostic_grid_gain': np.float64(0.45), 'diagnostic_grid_rmse': np.float64(0.022173148561874557)}
+{'view': 30, 'alpha': 0.75, 'probe_cross': np.float64(0.0021463060713157065), 'probe_other_sq': np.float64(0.002463193359403942), 'predicted_mse_gain': np.float64(0.0007562657475696176), 'predicted': 'full', 'observed': 'full', 'agreement': True, 'frozen_rmse': np.float64(0.05357695444366141), 'full_rmse': np.float64(0.038936778966346404), 'diagnostic_grid_gain': np.float64(0.65), 'diagnostic_grid_rmse': np.float64(0.031629861421379496)}
+{'view': 60, 'alpha': 0.25, 'probe_cross': np.float64(0.0010107110789452126), 'probe_other_sq': np.float64(0.002414068027976672), 'predicted_mse_gain': np.float64(-0.0019087124885040657), 'predicted': 'frozen', 'observed': 'frozen', 'agreement': True, 'frozen_rmse': np.float64(0.024391282585121788), 'full_rmse': np.float64(0.06107657922196437), 'diagnostic_grid_gain': np.float64(0.15000000000000002), 'diagnostic_grid_rmse': np.float64(0.022822431437219105)}
+{'view': 60, 'alpha': 0.5, 'probe_cross': np.float64(0.0010107110789452126), 'probe_other_sq': np.float64(0.002414068027976672), 'predicted_mse_gain': np.float64(-0.0014033569490314592), 'predicted': 'frozen', 'observed': 'frozen', 'agreement': True, 'frozen_rmse': np.float64(0.038940842883984375), 'full_rmse': np.float64(0.06095068538884134), 'diagnostic_grid_gain': np.float64(0.25), 'diagnostic_grid_rmse': np.float64(0.03547609634306371)}
+{'view': 60, 'alpha': 0.75, 'probe_cross': np.float64(0.0010107110789452126), 'probe_other_sq': np.float64(0.002414068027976672), 'predicted_mse_gain': np.float64(-0.0008980014095588528), 'predicted': 'frozen', 'observed': 'frozen', 'agreement': True, 'frozen_rmse': np.float64(0.05543501398632046), 'full_rmse': np.float64(0.06528856822155531), 'diagnostic_grid_gain': np.float64(0.4), 'diagnostic_grid_rmse': np.float64(0.050241647851741525)}
+........                                                                 [100%]
+8 passed in 0.89s
+PASS closed_loop_seeds.csv
+PASS closed_loop_summary.csv
+PASS correction_boundary.csv
+PASS drift_boundary.csv
+PASS geometry.csv
+PASS kappa_seeds.csv
+PASS kappa_summary.csv
+PASS learning_common_seeds.csv
+PASS learning_common_summary.csv
+PASS partial_closed_seeds.csv
+PASS partial_closed_summary.csv
+PASS partial_correction_seeds.csv
+PASS partial_correction_summary.csv
+PASS partial_drift_seeds.csv
+PASS partial_drift_summary.csv
+PASS probe_budget_seeds.csv
+PASS probe_budget_summary.csv
+PASS roll_boundary_check.csv
+PASS roll_closed_seeds.csv
+PASS roll_closed_summary.csv
+PASS roll_grid_seeds.csv
+PASS roll_grid_summary.csv
+PASS roll_probe_moments.csv
+PASS trajectory_seeds.csv
+Verified 24 regenerated CSVs.

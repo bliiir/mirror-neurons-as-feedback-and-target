@@ -1,0 +1,445 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{booktabs}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\floatsep}{9pt plus 2pt minus 3pt}
+\setlength{\intextsep}{9pt plus 2pt minus 3pt}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.85}
+\title{Mirror Neurons as Feedback and Target: An Intent-Space Hypothesis of Reciprocal Motor Learning and Its Implications for Robotics}
+\newcommand{\authoraffiliation}{Independent researcher}
+\newcommand{\authorcontact}{rasgroth@gmail.com}
+\author{Rasmus Groth\ifx\authoraffiliation\empty\else\\\small\authoraffiliation\fi\ifx\authorcontact\empty\else\\\small Correspondence: \href{mailto:\authorcontact}{\texttt{\authorcontact}}\fi}
+\newcommand{\archiveDOI}{10.5281/zenodo.24631361}
+\hypersetup{pdfauthor={Rasmus Groth},pdftitle={Mirror Neurons as Feedback and Target: An Intent-Space Hypothesis of Reciprocal Motor Learning and Its Implications for Robotics}}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We hypothesize that mirror-responsive populations in the primate brain, including inferior parietal and ventral premotor cortex, serve two functions: inferring another agent's intent from observed action, and evaluating one's own movement by comparing its inferred goal progress with the original internally generated intent. Both functions use a shared or linked intent space, potentially calibrated through associative self-observation. The second supplies an error signal for motor control and learning; the first also enables imitation. Intent may encode metric progress, intermediate stages or categorical attainment. For metric codes, we derive when sharing improves or harms calibration and when partial transfer is optimal. Planar-arm simulations illustrate different predictions for visual drift and faulty proprioceptive grounding; independent probes predict the better binary architecture in 233/240 rolled-camera comparisons (40 seeds reused across six conditions; 182/240 for always freezing). We propose behavioral and neural tests; the simulations do not establish biological intent coding.
+
+\end{abstract}
+
+\noindent\textbf{Keywords:} mirror neurons; sensorimotor learning; imitation; goal-conditioned control; developmental robotics; transfer learning
+
+\section{The dual-purpose hypothesis}
+We propose that mirror-responsive neural populations, including those in inferior parietal and ventral premotor cortex, serve two complementary purposes in the primate brain:
+\begin{enumerate}
+\item \textbf{Understanding others:} map another agent's observed movements into intent space to infer what the agent is trying to achieve.
+\item \textbf{Evaluating self:} map one's own observed movements into the same intent space and compare the inferred goal progress or achieved outcome with the original intent to move. The discrepancy supplies a computationally straightforward loss for error-driven motor control and learning.
+\end{enumerate}
+Prefrontal cortex (PFC) is a candidate source of the original intent: monkey PFC neurons encode immediate and final planned goals \cite{saito2005}. We make no claim of an exclusive origin. Observing another reach may reveal an intention to grasp a cup before contact. If my grasp fails, knowing my intention is insufficient: self-feedback must also encode progress or attainment. Intended and achieved values occupy compatible coordinates. Optimal feedback control corrects task-relevant deviations while allowing variation in the means \cite{todorov}.
+
+On associative accounts, self-observation calibrates the visual-to-intent code. Mirror responses may mark that calibration. We hypothesize its reuse for understanding others and evaluating self; imitation follows when an observed goal becomes one's own target. In robots, this could support learning across tasks and from observed actions.
+
+A linked code could transfer a fraction $c$ of a grounded update through plasticity or routing gain. This functional coefficient need not equal neural weight sharing: identical codes may update differently, and distinct populations may learn in concert. We predict nonzero transfer in aligned, grounded conditions, with preferred gain depending on error source (Sec.~5).
+
+\section{Precedents and the specific hypothesis}
+\paragraph{Perceptual matching and mirror models.} Active intermodal mapping proposes supramodal matching of observed gestures and proprioceptively monitored movement \cite{meltzoff}. Perceptual control theory regulates perceived quantities against references \cite{powers}, and the Theory of Event Coding relates perception and intended effects \cite{hommel}. Oztop and Arbib derive action recognition from sensorimotor self-monitoring \cite{oztop}; Bonaiuto and Arbib extend this to learning executability and desirability \cite{bonaiuto}. Maranesi et al. find visual self-hand sensitivity in premotor mirror neurons \cite{maranesi}. We adopt associative calibration \cite{heyes,cook,catmur,heyreview} and ask whether the code then supports other-intent inference and self-evaluation. Internal-model, predictive-coding and active-inference accounts also reuse motor or generative machinery \cite{wolpert,wolpert2003,oztop2006,kilner,friston}. Our discrepancy compares desired and achieved goals.
+
+\paragraph{Evidence for goal coding.} In macaque F5, some mirror neurons respond when the critical final phase of a grasp is occluded but inferable \cite{umilta2001}. Inferior parietal mirror neurons distinguish grasping to eat from grasping to place during execution and observation \cite{fogassi2005}. F5 motor neurons respond to grasping with reverse pliers despite opposite hand movements, supporting coding of distal action goals \cite{umilta2008}. Tool-responsive F5 mirror neurons were observed after prolonged visual exposure to tool use, suggesting learned associations between tool actions and goals \cite{ferrari2005}. These findings motivate goal coding, without establishing its reuse for self-correction. Ninomiya et al. selectively blocked ventral premotor projections to medial prefrontal cortex and impaired choices following an observed partner's errors, while self-error performance was preserved \cite{ninomiya2020}. This supports the categorical variant's other-action evaluative role, not shared self-evaluation.
+
+The intent framing has three advantages. First, equivalent goals in a common world-centered frame should reduce the cross-actor correspondence problem \cite{oh,dawood2016}; viewpoint-dependent representations instead require alignment (Sec.~3). Second, it accommodates goal emulation rather than copying means: chimpanzees preferentially omitted irrelevant actions when a task's causal structure was visible \cite{horner2005}. Third, its machine-learning analogue is hindsight relabeling \cite{her}: an achieved outcome can be expressed in goal coordinates, and the same encoder can turn another's achieved outcome into a target.
+
+\paragraph{Learning transfer.} Observation of force-field adaptation affects motor learning, and post-observation M1 stimulation interferes with it \cite{mattar,brown}. Force fields primarily test dynamics. Ong and Hodges found improved reaching after observation without physical-practice after-effects \cite{ong2010}; copying without action-contingent perturbed feedback and passive guidance likewise produced no after-effects \cite{ongthesis}. Interspersed physical practice can restore them \cite{ong2012}. Rudisch et al. interpret weaker observational adaptation as preferential updating of inverse over forward models \cite{rudisch}. Our $E,D$ estimate goal states; inverse models map goals to commands and forward models predict sensory consequences. Transfer of the perceptual code need not reproduce forward-model adaptation (Test~3).
+
+\paragraph{Robotics.} HAMMER reuses hierarchical motor models for action and perception \cite{hammer}. Self-exploration can develop imitation, and demonstrations can refine a motor map \cite{dawood,zahra}. Time-contrastive networks and imagined goals supply observation-derived and self-generated objectives \cite{sermanet,nair}; hindsight relabeling, play and goal-conditioned imitation reuse experience \cite{her,lynch,goalseye}. Policy sharing alone is not our claim.
+
+\paragraph{Candidate contribution.} Existing theories overlap substantially. We isolate an agency-resolved intent code with independently accessible actor tokens, causal use in other-intent inference and self-evaluation, and quantitative predictions for cross-role update transfer.
+
+\section{A hierarchical intent-space control model}
+Let $x_t$ be a visual scene, $p_t$ proprioception, and $g_t$ an internally specified goal (potentially supplied by PFC). An agency-dependent selector $A_a$, with $a\in\{s,o\}$ (self, other), extracts an actor-conditioned observation $v_t^a=A_a(x_t)$. This can be implemented by attention, object tracking or segmentation; identity and viewpoint cues are required. We distinguish the two tokens even when both bodies occur in the same scene. A strict shared-encoder model applies one parameterized function to both:
+\begin{equation}
+ r_t^s=E_\theta(v_t^s),\qquad r_t^o=E_\theta(v_t^o).
+ \label{eq:tokens}
+\end{equation}
+Actor-specific goal representations must remain independently accessible. The intent code may represent both inferred desired goal and attained progress in compatible coordinates. For the graded equations, $D$ reads out progress; context supports inference of the distal goal. An inferred goal can replace the observed-progress target in Eq.~\ref{eq:target}. Software can apply tied parameters twice; biological circuits could multiplex one population with storage, maintain matched transformations in two populations, or use concurrent factorized activity with distinct readouts. These alternatives require distinct evidence. Jiang et al. found shared population-level covariance alongside role-specific subspaces \cite{jiang2020}; this motivates population decoding beyond single-unit congruence.
+
+\paragraph{Strict and linked readouts.} A strict readout $D$ gives $z_v^s=Dr_t^s$, $z_v^o=TDr_t^o$, with $T$ mapping demonstrator to learner goal coordinates. We predict $T\simeq I$ for equivalent feasible goals in a common world-centered frame. Facing actors reverse left/right directions \cite{pomper}; many F5 neurons encode viewpoint \cite{caggiano2011}. Such codes require learned or known alignment. A linked model uses distinct subspaces $r^s,r^o$ and decoders $D_s,D_o$ constrained by a fixed mapping learned separately. Decoded equivalence does not establish a shared neural computation. Sharing is claimed upstream at the intent code; role-specific downstream comparators accommodate the PMv-to-MPFC pathway dissociation \cite{ninomiya2020}. Evaluation compares frozen readouts with matched-capacity separate codes using independent task coordinates.
+
+\paragraph{Three forms of intent.} Invariance to the means reduces information for correcting those means. (a) \emph{Graded intent} represents metric progress (e.g., object-to-mouth distance) and supplies a task-space gradient. (b) \emph{Stage-wise intent} marks intermediate goals (reach, grasp, transport, place) and guides transitions. Mazurek et al. find population sequences aligned with trial epochs (initial, reaction, movement, final) in execution and observation \cite{mazurek2018}; whether these are subgoals remains open. Pomper et al.'s coded segments often start near object contact or arrival \cite{pomper}. (c) \emph{Categorical intent} represents goal identity and attainment, supporting evaluation and learning. Parietal area 5 and cerebellar state estimation may support lower-level control \cite{mulliken2008,miall2007}. The cited goal-coding and epoch evidence motivates discrete forms; none establishes metric progress in F5 or IPL. Eqs.~\ref{eq:fusion}--\ref{eq:drift} and Sec.~5 model only (a), conditional on Test~1.
+
+\paragraph{Execution without visual feedback.} We hypothesize that execution discharge in darkness reflects achieved intent estimated from proprioception and predicted consequences in common goal coordinates. The visual branch is unavailable, but the multimodal goal representation may remain active. Test~1 contrasts progress coding with the alternative that activity represents the desired goal even during failed actions.
+
+\paragraph{Goal-state estimation and target selection.} For graded intent, proprioception and relevant task context are projected into goal coordinates, $z_p=E_p(p_t)$ (context implicit). This is not a joint-state vector; proprioception alone may not identify an external outcome. Where both cues estimate the same goal state with independent, unbiased, approximately Gaussian errors of covariances $\Sigma_v,\Sigma_p$, the fused estimate is
+\begin{equation}
+ \hat z_t=(\Sigma_v^{-1}+\Sigma_p^{-1})^{-1}
+ (\Sigma_v^{-1}z_v^s+\Sigma_p^{-1}z_p).
+ \label{eq:fusion}
+\end{equation}
+In a scalar component, $\alpha=\sigma_p^2/(\sigma_v^2+\sigma_p^2)$ is the weight on vision \cite{ernst,vanbeers}; missing cues, correlated noise, delay and bias require appropriate estimation. The desired goal state is
+\begin{equation}
+ z_t^*=\begin{cases}
+ G(g_t), &\text{internally guided action},\\
+ z_v^o(t-\tau), &\text{imitation},
+ \end{cases}
+ \label{eq:target}
+\end{equation}
+where $\tau$ allows alignment or storage. Other-intent inference can occur without adopting that intent; imitation requires goal selection and both actor tokens. Passive observation leaves the execution gate closed. For stage-wise or categorical intent, $D$ supplies subgoal or goal labels (or probabilities), including nonattainment; comparison detects transitions or evaluates success rather than computing a metric movement error.
+
+\begin{figure}[!t]
+\centering
+\resizebox{.98\linewidth}{!}{\begin{tikzpicture}[font=\small, >=Latex, node distance=3mm,
+ b/.style={draw,rounded corners=2pt,align=center,minimum height=7mm,text width=39mm,inner sep=3pt},
+ a/.style={->,thick}, every node/.style={outer sep=1pt}]
+\node[b,text width=45mm] (scene) {Visual scene $x_t$};
+\node[b,below left=5mm and 3mm of scene] (self) {Self selection $A_s$};
+\node[b,below right=5mm and 3mm of scene] (other) {Other selection $A_o$};
+\node[b,below=of self,fill=black!6] (es) {$E_\theta,D$: achieved intent};
+\node[b,below=of other,fill=black!6] (eo) {$E_\theta,D,T$: observed intent};
+\node[b,below=of es] (feedback) {Fuse goal cues $z_p$};
+\node[b,below=of eo] (target) {Select observed goal or original $G(g_t)$};
+\node[b,text width=27mm,right=4mm of eo] (understand) {Infer other's intent};
+\node[b,text width=27mm,right=4mm of target] (pfc) {Internal intent\\(PFC candidate)};
+\node[b,text width=54mm,below=13mm of $(feedback)!0.5!(target)$,fill=black!8] (error) {Intent comparator\\graded error, stage or evaluation};
+\node[b,text width=54mm,below=of error] (means) {Goal-conditioned means\\desired kinematic state $q_t^*$};
+\node[b,text width=54mm,below=of means,fill=black!8] (kin) {Kinematic comparator\\$q_t^*-\hat q_t$};
+\node[b,text width=29mm,left=7mm of kin] (sense) {Sensory / predicted\\kinematic $\hat q_t$};
+\node[b,text width=45mm,below=of kin] (action) {Execution gate / command};
+\node[b,text width=45mm,below=of action] (learn) {Movement / grounded outcome};
+\draw[a] (scene)--(self);\draw[a] (scene)--(other);
+\draw[a] (self)--(es);\draw[a] (other)--(eo);
+\draw[dashed] (es)--node[above,font=\scriptsize]{shared code} (eo);
+\draw[a] (es)--(feedback);\draw[a] (eo)--(target);\draw[a] (eo)--(understand);\draw[a] (pfc)--(target);
+\coordinate (selfentry) at ([xshift=-12mm]error.north);
+\coordinate (goalentry) at ([xshift=12mm]error.north);
+\draw[a] (feedback.south) |- ([yshift=4mm]selfentry) -- node[left,font=\scriptsize]{$\hat z_t$} (selfentry);
+\draw[a] (target.south) |- ([yshift=4mm]goalentry) -- node[right,font=\scriptsize]{$z_t^*$} (goalentry);
+\draw[a] (error)--(means);\draw[a] (means)--(kin);\draw[a] (sense)--(kin);
+\draw[a] (kin)--(action);\draw[a] (action)--(learn);
+\draw[a] (learn.west) -| (sense.south);
+\draw[a,dashed] (learn.west) -- ([xshift=-8mm]self.west |- learn.west) |- (es.west);
+\end{tikzpicture}}
+\caption{Dual-purpose hierarchy. The other-role code supports intent inference without imitation. The self-role code is compared with original or adopted intent. Downstream comparators/evaluators may be duplicated by role \cite{ninomiya2020}. The lower loop selects and corrects kinematic means. Dashed links denote calibration and reuse.}
+\label{fig:interface}
+\end{figure}
+
+\paragraph{Hierarchical correction and associative calibration.} For graded intent and a positive-definite task metric $M$, define
+\begin{equation}
+ e_t=z_t^*-\hat z_t,\qquad \mathcal L_t=\tfrac12 e_t^\top M e_t,
+ \qquad u_t=\eta B_t^\top M e_t,
+ \label{eq:control}
+\end{equation}
+where $B_t$ approximates the local command-to-state sensitivity and $\eta>0$. This is a local task-level command increment, not a complete dynamical controller. Conditioned on the selected goal and its evaluation, the lower policy selects a feasible kinematic reference $q_t^*$ and corrects $q_t^*-\hat q_t$ using proprioceptive, visual and predictive estimates of the means; limits, contact and delay constrain it. For stage-wise intent, attained or failed subgoals guide transitions; for categorical intent, success/failure updates goal selection or the policy. Neither requires an upper-level gradient. In all variants, associative self-observation is the proposed calibration mechanism. For a graded code, a minimal associative objective is
+\begin{equation}
+ \min_{\theta,D}\;\mathbb E_{\mathrm{self}}\|D E_\theta(A_s(x_t))-z_p\|^2.
+ \label{eq:alignment}
+\end{equation}
+The anchor must identify attained task outcomes (discrete variants use grounded stage or goal labels and a classification objective). Proprioception can shift during visual conflict and misground the visual readout; physical goal labels in robots and measurements of both sensory changes in humans address this issue (Test~3). Mirror responses after self-calibration would be consistent with associative learning, but functional reuse requires separate causal tests. Calibration of $T$ uses disjoint data; reverse encoder transfer requires grounded other-role information, distinct from policy learning.
+
+\paragraph{Perturbation predictions for graded intent.} Suppose a calibrated local change $b$ affects the common visual readout equally for matched actor configurations (identity $T$ in a same-body coordinate experiment). With unbiased proprioception and fixed fusion weight $\alpha$, an internally guided error changes by $-\alpha b$, while an imitation error changes by $(1-\alpha)b$ when both actors are affected. If only self or other input is perturbed, the changes are $-\alpha b$ or $+b$, respectively. These predictions concern a readout perturbation, not an arbitrary visual distortion; agency-selective gain or unequal mappings must be measured independently. For a local mapping Jacobian $J_T$, visual biases $b_s,b_o$ (before mapping), proprioceptive goal bias $d_p$, and condition-specific weights $\alpha_S,\alpha_I$ \cite{sober2003,sober2005}, the first-order changes are
+\begin{equation}
+ \begin{aligned}
+ \delta e_S&=-\alpha_S b_s-(1-\alpha_S)d_p,\\
+ \delta e_I&=J_T b_o-\alpha_I b_s-(1-\alpha_I)d_p.
+ \end{aligned}
+ \label{eq:drift}
+\end{equation}
+For vision-origin drift ($d_p=0$), $J_T\simeq I$ and a common bias, $\delta e_I\simeq(1-\alpha_I)b$. Cancellation is strongest when self-vision dominates. This does not imply accurate absolute goal-state estimation: the common bias remains in both estimates and can impair self-guided action. The linked-code model makes corresponding predictions using independently calibrated maps. The predictions distinguish graded from discrete variants and self-only from both-actor perturbations. Ordinary perceptual matching gives the same algebra; causal localization is essential.
+
+\section{Biological interpretation and proposed tests}
+Pomper et al. find predominantly non-shared execution/observation tuning in F5, with shared coding during some periods in about 20\% of neurons \cite{pomper}. Their Methods specify darkness during execution, including table rotation, and illumination during observed manipulation. Removing visual self-feedback weakens the comparison as a test of strict visual sharing (cf.~\cite{maranesi}). Yet their interpretation converges with ours: F5 mirror responses may encode another's goal pursuit from the observer's perspective, representing intended environmental states and intermediate goals, rather than motor commands. They leave observer- versus actor-goal pursuit unresolved. Jiang et al. identify a shared population subspace despite unit-level differences \cite{jiang2020}. Our question is whether goal codes causally support both understanding another and evaluating self.
+
+\paragraph{1. Shared goal geometry, progress and accessibility.} This test independently varies goal identity, progress, means (tool, trajectory, effector), viewpoint and actor. Decoders and any linked mapping are fitted on separate calibration data; frozen decoders are tested on held-out observation and concurrent matching, including intention judgments without imitation and failed actions that dissociate desired goal from achieved progress. At matched capacity, graded, stage-wise and categorical models predict smooth within-stage variation and signed self-correction, discrete transitions at independently defined subgoals, or goal identity/attainment alone, respectively. Variation in speed, pauses, and skipped or reordered subgoals separates progress from elapsed time, kinematics and reward where feasible. The test examines whether world-centered decoding generalizes without $T$ and observer-centered decoding requires it. Controls include goal-equivalent actions with different means, matched movements toward different goals, and body-selective regions (human extrastriate body area \cite{downing} or macaque equivalents). Macaque trials use cued reproduction with matched light/dark conditions; human intracranial precedent sampled medial frontal and temporal regions, not ventral premotor cortex \cite{mukamel}.
+
+If one population multiplexes actors, decoded agency should alternate; concurrent coding permits simultaneous access. Rhythmic attention motivates testing this possibility \cite{landau,fiebelkorn}; matched single-actor trials serve as controls.
+
+\paragraph{2. Target-source substitution.} Internally and demonstration-cued reaching are matched for trajectories, rewards, sensory reliability and timing. Independent variation of target and feedback allows signed error geometry and correction gains estimated in one condition to predict the other without refitting. The test compares shared, linked and separate mechanisms using metric correction, subgoal transitions or outcome evaluation according to the variant.
+
+\paragraph{3. Reciprocal goal-level transfer and a kinematic contrast.} Participants train with normal or reversed tools that map the same visible hand action to opposite distal outcomes (e.g., hand opening closes reversed pliers). Goal-inference probes preserve identifiable tool context while occluding its distal end and outcome, following Umilt\`a et al. \cite{umilta2001}. Visible outcomes alone make goal recognition trivial. The prediction is reversed goal inference for observed hand actions after reversed-tool practice, within the trained context. In the reverse direction, grounded demonstrations with visible outcomes precede first-trial own tool use and occluded-outcome inference without further feedback. Goal judgments, task success and generalization to novel means are assessed separately from trajectory accuracy. The design counterbalances tool mapping, matches exposure, practice and goal frequencies, includes unperturbed and explicit-rule controls, and uses held-out actions. The gain $c$ is measured by projecting the untrained-role change onto the trained-role change in independently calibrated common coordinates. A smallest meaningful positive gain is prespecified for a powered equivalence test; evidence that $c$ is practically zero in aligned, grounded conditions after exposure and explicit-rule controls counts against reciprocal perceptual learning. Test~4 independently addresses causal reuse.
+
+The kinematic-level contrast trains a visuomotor rotation while retaining the same distal goal. It predicts changed means and possible sensory recalibration without corresponding change in the invariant intent code. Together these manipulations test a double dissociation: goal-map learning transfers across actors and means without requiring shared kinematic adaptation; means-level rotation changes kinematic calibration without requiring intent transfer. Measurements include direct performance, explicit aim and early no-feedback after-effects; observational practice need not update a forward model \cite{ong2010,ongthesis,ong2012,rudisch}. The protocol matches action-contingent feedback, exposure and physical practice, and limits washout.
+
+Visual--proprioceptive conflict alone can recalibrate felt hand position \cite{cressman2010}. Active and robot-generated passive hand localization \cite{hart2016,mostafa2019} and independently grounded visual-only judgments for both actors separate changes in visual goal readout $DE$, proprioceptive mapping $E_p$ and predicted sensory consequences (active minus passive under matched cues). A purely proprioceptive goal-state shift $d_p$ changes graded self-feedback by $(1-\alpha)d_p$ but does not directly shift the other-actor target. Misgrounding of $DE$ through shifted proprioception can propagate drift. Vision-origin and proprioceptive-origin drift predict different dependence on $\alpha$ (Sec.~5); source manipulation and bias measurements precede transfer comparisons. The critical test is whether goal-readout changes predict transfer beyond exposure, proprioception and policy changes; reaching improvement alone is insufficient. Unlike Tests~1, 2 and 4, these behavioral contrasts can be run in an ordinary behavioral lab without neural recording or stimulation.
+
+\paragraph{4. Causal perturbation and reliability.} The upstream candidate intent code is defined before perturbation as the population whose frozen decoder passes Test~1 for both roles (with any prespecified linked mapping). Perturbation of that population varies alongside visual and proprioceptive uncertainty; decoding verifies the effect on the code, with controls for nonspecific motor, visual and attentional effects. Separate matched trials probe other-intent inference without imitation and self-evaluation. Independent small cue conflicts within each condition, including live imitation, estimate visual weights $\alpha_S,\alpha_I$ and test whether they change. Actor-specific readout biases are independently calibrated. For graded intent, Eq.~\ref{eq:drift} predicts opposite reliability dependence for a common vision-origin bias in self-guided correction and imitation; proprioceptive-origin bias changes this prediction. Signed perturbation responses and the role-by-reliability interaction are compared against body-selective visual controls. For discrete intent, the outcomes are subgoal transitions or evaluation and learning rather than within-stage kinematics. If perturbing this predefined population, with the effect verified by decoding, disrupts use of the code in one role but not the other, the result counts against the hypothesis, given adequate sensitivity in both. This rule prevents a downstream explanation from being invoked after the fact. Ninomiya et al. \cite{ninomiya2020} demonstrate this dissociation at the PMv-to-MPFC pathway level, consistent with role-specific downstream evaluation rather than evidence against upstream sharing. M1 perturbation in observational learning \cite{brown} is precedent, not selective evidence for mirror neurons.
+
+\paragraph{5. Generalization and agency.} This test independently varies viewpoint, morphology, identity cues and delay, evaluating frozen learned and known mappings on unfamiliar trajectories and independent two-actor motion. Outcomes quantify where compatible representations or agency selection fail. Generalization after refitting on the test data is not evidence for a fixed interface.
+
+\section{Robotics: conditional sharing of perceptual updates}
+The graded-intent benchmark holds the goal-conditioned policy fixed and varies only perceptual update sharing. In the primary regime, self-observation calibrates the demonstrator pathway: the same grounded self pairs update both roles in A but only self-feedback in B, whose target readout remains at $W_0$. This is one-way encoder transfer. Imitation trials without grounded demonstrator pairs contribute embodied self-pairs and potentially wider goal coverage; they do not supply an isolated other-to-self encoder update. Reciprocal encoder transfer requires a separate, grounded demonstrator-pair regime. 
+
+\paragraph{Boundary 1: vision-origin drift.} Consider a scalar task component, $T=I$ (or biases already expressed in common coordinates), fixed $\alpha=\alpha_I$, centered readout perturbations $b_s,b_o$ with equal nonzero variance $\sigma^2$ and correlation $\rho$. An erroneous visual calibration or encoder change can cause such drift with proprioception unbiased ($d_p=0$). Both architectures receive the same harmful self drift; the frozen target in B receives none. Equation~\ref{eq:drift} gives $\delta e_A=b_o-\alpha b_s$ and $\delta e_B=-\alpha b_s$. Hence
+\begin{equation}
+ \operatorname{Var}(\delta e_A)=\sigma^2(1+\alpha^2-2\alpha\rho),\qquad
+ \operatorname{Var}(\delta e_B)=\alpha^2\sigma^2.
+ \label{eq:driftvariance}
+\end{equation}
+Subtracting the first variance from the second yields $\sigma^2(2\alpha\rho-1)$, so
+\begin{equation}
+ \boxed{\operatorname{Var}(\delta e_A)<\operatorname{Var}(\delta e_B)\iff \alpha\rho>\tfrac12.}
+ \label{eq:driftboundary}
+\end{equation}
+Even perfect common-mode drift is harmful relative to a frozen target at low visual reliance. For unequal variances the gain is $2\alpha\operatorname{Cov}(b_o,b_s)-\operatorname{Var}(b_o)$; the uncentered incremental MSE gain is $2\alpha\mathbb E[b_ob_s]-\mathbb E[b_o^2]$. Here $b_o$ is mapped through $T$ before the moments are computed. Neither gain guarantees lower physical endpoint error, which also depends on baseline bias and dynamics. At $\alpha=1$ this common-mode cancellation is familiar from closed-loop visual servoing \cite{hutchinson}; the present prediction depends on the multisensory fusion weight.
+
+\paragraph{Proprioceptive misgrounding.} Suppose Eq.~\ref{eq:alignment} draws the visual readout a fraction $0<\lambda\leq1$ toward a biased proprioceptive anchor $d_p$, so $b_s=\lambda d_p$. For a matched goal state, $T=I$, fixed $\alpha=\alpha_I$ and gain $c$ on the target update, Eq.~\ref{eq:drift} gives
+\[
+ \delta e_I(c)=[\lambda(c-\alpha)-(1-\alpha)]d_p,\qquad
+ c^*=\operatorname{clip}_{[0,1]}\!\left(\alpha+\frac{1-\alpha}{\lambda}\right)=1.
+\]
+The frozen-minus-shared absolute incremental error is $\lambda |d_p|$ at every $\alpha$. This contrasts with vision-origin drift and concerns local error at matched poses; general unequal mappings or calibration overshoot require a different calculation. For $\lambda=0$ the target gain has no effect. Cancellation does not recover the true absolute goal code, and self-guided action can remain biased.
+
+\paragraph{Boundary 2: transferring a useful correction.} Let $u$ denote the correction carried from the trained role to the opposite role, and $v$ the correction that the latter needs relative to its frozen readout. These are signed state corrections, not motor commands. B retains residual $v$; A retains $v-u$. The opposite-role MSE gain is
+\begin{equation}
+ \mathbb E[v^2]-\mathbb E[(v-u)^2]=2\mathbb E[uv]-\mathbb E[u^2].
+ \label{eq:correctiongain}
+\end{equation}
+For zero-mean $u,v$ with nonzero standard deviations $\sigma_u,\sigma_v$ and correlation $\rho$,
+\begin{equation}
+ \boxed{\text{sharing improves MSE}\iff \rho>\frac{\sigma_u}{2\sigma_v}.}
+ \label{eq:correctionboundary}
+\end{equation}
+Equal marginal variances give a threshold of $1/2$; a correction of excessive magnitude can harm even a well-aligned role. For noncentered errors the exact criterion uses root second moments in place of standard deviations and the uncentered normalized inner product in place of correlation. The same squared-norm derivation extends to vector task states using the task metric or pooled components. The first boundary concerns incremental imitation error; the second concerns absolute calibration error.
+
+\paragraph{Optimal partial transfer.} A gain $c\in[0,1]$ on the target update relative to its frozen state replaces the binary decision. For harmful drift and centered equal-variance perturbations, with $\alpha$ fixed,
+\begin{equation}
+ V(c)=\sigma^2(c^2+\alpha^2-2c\alpha\rho),\qquad
+ c_D^*=\operatorname{clip}_{[0,1]}(\alpha\rho).
+ \label{eq:partialdrift}
+\end{equation}
+The unconstrained optimum follows by setting $V'(c)=2\sigma^2(c-\alpha\rho)=0$. For $\rho\geq0$, the residual is $\alpha^2\sigma^2(1-\rho^2)$; for negative correlation the constrained optimum freezes the target and the residual is $\alpha^2\sigma^2$. At $\rho=1$, the optimal gain is $\alpha$. For unequal variances or mapped biases, the optimum is $\operatorname{clip}_{[0,1]}[\alpha\operatorname{Cov}(b_o,b_s)/\operatorname{Var}(b_o)]$ with $b_o$ in common coordinates. A zero denominator makes the gain immaterial. For control, the optimum uses uncentered per-seed moments: $c_{D,\mathrm{MSE}}^*=\operatorname{clip}_{[0,1]}[\alpha\mathbb E(b_ob_s)/\mathbb E(b_o^2)]$; centering removes mean bias that may cancel at convergence. Probes sample the intended operating point. Neither incremental objective guarantees optimal trajectories or total error in the presence of pre-existing bias.
+
+For a useful correction, the objective is instead $Q(c)=\mathbb E[(v-cu)^2]$. Differentiation gives
+\begin{equation}
+ c_C^*=\operatorname{clip}_{[0,1]}\left(\frac{\mathbb E[uv]}{\mathbb E[u^2]}\right),
+ \label{eq:partialcorrection}
+\end{equation}
+where nonzero $\mathbb E[u^2]$ is assumed. For centered corrections the unconstrained coefficient is $\rho\sigma_v/\sigma_u$, with MSE gain $\rho^2\sigma_v^2$ before clipping. Vector-valued objectives use task-metric inner products. This classical least-squares/control-variate coefficient \cite[sec.~4.1]{glasserman} includes bias in its objective; Eq.~\ref{eq:correctionboundary} fixes the coefficient at one. Population-optimal bounded gains cannot lose to either endpoint for their own objectives; estimated gains can. For correction probability $p$ and vision-origin drift otherwise, minimize $p\mathbb E[(v-cu)^2]+(1-p)\mathbb E[(cb_o-\alpha b_s)^2]$:
+\[
+ c^*_{\rm mix}=\operatorname{clip}_{[0,1]}\!\left[
+ \frac{p\mathbb E[uv]+(1-p)\alpha\mathbb E[b_ob_s]}
+ {p\mathbb E[u^2]+(1-p)\mathbb E[b_o^2]}\right].
+\]
+For equal predictor second moments $\mathbb E[u^2]=\mathbb E[b_o^2]=\mathbb E[b_s^2]>0$ and $u=v$, this becomes $\operatorname{clip}_{[0,1]}[p+(1-p)\alpha\rho]$ with $\rho$ the normalized uncentered cross-moment. This mixes correction residual and incremental control error in the same units; it is an analytical mixture of the stated objectives; the simulator supplies the scenario label and does not infer $p$.
+
+Normatively, reduced alignment or visual reliance favors smaller transfer for vision-origin drift; matched proprioceptive misgrounding and common corrections favor full transfer. Whether neural coupling follows these objectives is an empirical question.
+
+\paragraph{6. Falsifiable robotics predictions.} Prospective estimates of readout changes, cue weights and alignment predict the sign and magnitude of the contrasts in Eqs.~\ref{eq:driftboundary} and \ref{eq:correctionboundary}, including unequal-variance and noncentered cases. The benchmark varies pose separation, viewpoint and reliability and evaluates the quadratic gain prediction on held-out states and physical trajectories. Control uses estimates of uncentered moments near the operating point or an independently validated pose-dependent schedule. At matched poses and geometry, it compares $c=\alpha$ for vision-origin drift and $c=1$ for common corrections or proprioceptive misgrounding.
+
+Candidate readout changes can be computed without physical labels given paired actor tokens and known alignment; their classification as helpful correction or harmful drift cannot generally be identified without grounding. In the primary regime, self updates are grounded corrections for self; harmful self drift requires faulty grounding. Faulty proprioceptive supervision is plausible in biology (Test~3); it differs from vision-origin drift. A known harmful update could simply be reverted; the comparisons address transfer when self recalibration is already fixed. Unknown correspondence or needed target corrections require a budgeted probe set, validated surrogate or geometry prior. The protocol distinguishes probe-assisted and zero-shot regimes. Estimated gains remain fixed during evaluation; an in-sample oracle is diagnostic only.
+
+The protocol holds policy, goals, initialization and interaction fixed across frozen, full and partial transfer, independent drift and oracle/no-update controls. Tasks require visual feedback (noisy proprioception, compliant arms or object-centric goals), with accurate proprioception as a negative control. Correction uses target ridge calibration with either $W_0$ or $W_0+c(W_1-W_0)$ at matched target-label budgets. The same labels estimate $c$; evaluation uses disjoint states and accounts for both source and target costs. Both grounded transfer directions and label-budget curves include full and gain-scaled priors.
+
+Future policy-learning tests would detach and freeze readouts during policy updates, ground encoder updates separately and match label, interaction and compute budgets.
+
+\subsection{Exploratory planar-arm illustration}
+For reaching, tip position is the task-level, intent-like goal state; joint configurations are means. A two-joint arm uses synthetic 2D elbow/wrist landmarks, quadratic ridge readouts, a fixed damped least-squares controller with exact Jacobian, and noisy task-space proprioception (SD 25.00 in units of $10^{-3}$ simulated length units). Forty calibration seeds, 1,800 initial self-pairs and 80 matched reaching trials per arm/weight (70 steps) isolate perceptual effects. Vision-origin drift refits to a camera change that did not occur; common correction refits to a real change affecting both actors. The proprioceptive-misgrounding experiment refits to biased proprioceptive labels without camera change (constant offset or affine distortion, full or half calibration). The frozen target stays at $W_0$. Table~\ref{tab:closed} and Fig.~\ref{fig:drifts} show the two drift sources and common correction.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}c@{\hspace{5pt}}cc@{\hspace{10pt}}cc@{\hspace{10pt}}cc@{}}
+\toprule
+ & \multicolumn{2}{c}{Vision-origin drift} & \multicolumn{2}{c}{Common correction} & \multicolumn{2}{c}{Proprioceptive bias}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$\alpha$ & S/F & \shortstack{S$-$F\\{[CI]}} & S/F & \shortstack{S$-$F\\{[CI]}} & S/F & \shortstack{S$-$F\\{[CI]}}\\
+\midrule
+$0$ & $78.53/11.70$ & \shortstack[c]{$66.83$\\$[56.49,\,77.17]$} & $11.69/78.89$ & \shortstack[c]{$-67.21$\\$[-77.45,\,-56.97]$} & $11.68/76.84$ & \shortstack[c]{$-65.15$\\$[-76.35,\,-53.95]$} \\[2pt]
+$0.25$ & $59.11/21.54$ & \shortstack[c]{$37.56$\\$[32.12,\,43.00]$} & $8.77/78.55$ & \shortstack[c]{$-69.78$\\$[-80.08,\,-59.48]$} & $8.77/76.36$ & \shortstack[c]{$-67.59$\\$[-78.91,\,-56.28]$} \\[2pt]
+$0.5$ & $39.44/39.38$ & \shortstack[c]{$0.06$\\$[-0.27,\,0.40]$} & $5.85/78.33$ & \shortstack[c]{$-72.48$\\$[-82.83,\,-62.14]$} & $5.85/76.03$ & \shortstack[c]{$-70.18$\\$[-81.59,\,-58.77]$} \\[2pt]
+$0.75$ & $19.72/58.46$ & \shortstack[c]{$-38.73$\\$[-44.01,\,-33.46]$} & $2.93/78.24$ & \shortstack[c]{$-75.32$\\$[-85.69,\,-64.94]$} & $2.92/75.86$ & \shortstack[c]{$-72.93$\\$[-84.41,\,-61.46]$} \\[2pt]
+$1$ & $0.00/77.92$ & \shortstack[c]{$-77.92$\\$[-88.44,\,-67.40]$} & $0.00/78.29$ & \shortstack[c]{$-78.29$\\$[-88.68,\,-67.90]$} & $0.00/75.86$ & \shortstack[c]{$-75.86$\\$[-87.36,\,-64.37]$} \\[2pt]
+\bottomrule
+\end{tabular}
+\caption{Endpoint RMSE in units of $10^{-3}$ simulated length units (40 seeds). S/F: shared and frozen means; S$-$F: paired difference with unadjusted 95\% $t$ interval. Matched camera geometry; proprioceptive bias uses a constant offset and full recalibration. Negative differences favor sharing. Values of 0.00 denote rounding, not exact zero.}
+\label{tab:closed}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.042cm,font=\small]
+\begin{scope}[shift={(0,0)}]
+\draw[->] (0,0)--(5.15,0); \draw[->] (0,0)--(0,93);
+\draw[gray!25] (0,0)--(5,0); \node[left,font=\scriptsize] at (0,0) {0};
+\draw[gray!25] (0,20)--(5,20); \node[left,font=\scriptsize] at (0,20) {20};
+\draw[gray!25] (0,40)--(5,40); \node[left,font=\scriptsize] at (0,40) {40};
+\draw[gray!25] (0,60)--(5,60); \node[left,font=\scriptsize] at (0,60) {60};
+\draw[gray!25] (0,80)--(5,80); \node[left,font=\scriptsize] at (0,80) {80};
+\draw (0.0,0)--(0.0,-1.6); \node[below,font=\scriptsize] at (0.0,-1.6) {0};
+\draw (1.25,0)--(1.25,-1.6); \node[below,font=\scriptsize] at (1.25,-1.6) {0.25};
+\draw (2.5,0)--(2.5,-1.6); \node[below,font=\scriptsize] at (2.5,-1.6) {0.5};
+\draw (3.75,0)--(3.75,-1.6); \node[below,font=\scriptsize] at (3.75,-1.6) {0.75};
+\draw (5.0,0)--(5.0,-1.6); \node[below,font=\scriptsize] at (5.0,-1.6) {1};
+\node[above,font=\small\bfseries] at (2.5,93) {Vision-origin drift};
+\node[below] at (2.5,-11) {Visual weight $\alpha$};
+\node[rotate=90,above] at (-.7,45) {Endpoint RMSE ($10^{-3}$ length units)};
+\draw[blue!70!black,thick] (0.0,78.525346)--(1.25,59.106360)--(2.5,39.441654)--(3.75,19.721153)--(5.0,0.003447);
+\fill[blue!70!black] (0.0,78.525346) circle[radius=1.5pt];
+\fill[blue!70!black] (1.25,59.106360) circle[radius=1.5pt];
+\fill[blue!70!black] (2.5,39.441654) circle[radius=1.5pt];
+\fill[blue!70!black] (3.75,19.721153) circle[radius=1.5pt];
+\fill[blue!70!black] (5.0,0.003447) circle[radius=1.5pt];
+\draw[orange!75!black,thick,dashed] (0.0,11.698671)--(1.25,21.544719)--(2.5,39.378916)--(3.75,58.455464)--(5.0,77.921026);
+\draw[orange!75!black,fill=white] (0.0,11.698671) circle[radius=1.5pt];
+\draw[orange!75!black,fill=white] (1.25,21.544719) circle[radius=1.5pt];
+\draw[orange!75!black,fill=white] (2.5,39.378916) circle[radius=1.5pt];
+\draw[orange!75!black,fill=white] (3.75,58.455464) circle[radius=1.5pt];
+\draw[orange!75!black,fill=white] (5.0,77.921026) circle[radius=1.5pt];
+\end{scope}
+\begin{scope}[shift={(7.5,0)}]
+\draw[->] (0,0)--(5.15,0); \draw[->] (0,0)--(0,93);
+\draw[gray!25] (0,0)--(5,0); \node[left,font=\scriptsize] at (0,0) {0};
+\draw[gray!25] (0,20)--(5,20); \node[left,font=\scriptsize] at (0,20) {20};
+\draw[gray!25] (0,40)--(5,40); \node[left,font=\scriptsize] at (0,40) {40};
+\draw[gray!25] (0,60)--(5,60); \node[left,font=\scriptsize] at (0,60) {60};
+\draw[gray!25] (0,80)--(5,80); \node[left,font=\scriptsize] at (0,80) {80};
+\draw (0.0,0)--(0.0,-1.6); \node[below,font=\scriptsize] at (0.0,-1.6) {0};
+\draw (1.25,0)--(1.25,-1.6); \node[below,font=\scriptsize] at (1.25,-1.6) {0.25};
+\draw (2.5,0)--(2.5,-1.6); \node[below,font=\scriptsize] at (2.5,-1.6) {0.5};
+\draw (3.75,0)--(3.75,-1.6); \node[below,font=\scriptsize] at (3.75,-1.6) {0.75};
+\draw (5.0,0)--(5.0,-1.6); \node[below,font=\scriptsize] at (5.0,-1.6) {1};
+\node[above,font=\small\bfseries] at (2.5,93) {Proprioceptive misgrounding};
+\node[below] at (2.5,-11) {Visual weight $\alpha$};
+\draw[blue!70!black,thick] (0.0,11.684406)--(1.25,8.767130)--(2.5,5.847324)--(3.75,2.924966)--(5.0,0.003329);
+\fill[blue!70!black] (0.0,11.684406) circle[radius=1.5pt];
+\fill[blue!70!black] (1.25,8.767130) circle[radius=1.5pt];
+\fill[blue!70!black] (2.5,5.847324) circle[radius=1.5pt];
+\fill[blue!70!black] (3.75,2.924966) circle[radius=1.5pt];
+\fill[blue!70!black] (5.0,0.003329) circle[radius=1.5pt];
+\draw[orange!75!black,thick,dashed] (0.0,76.835139)--(1.25,76.361375)--(2.5,76.030369)--(3.75,75.859181)--(5.0,75.864843);
+\draw[orange!75!black,fill=white] (0.0,76.835139) circle[radius=1.5pt];
+\draw[orange!75!black,fill=white] (1.25,76.361375) circle[radius=1.5pt];
+\draw[orange!75!black,fill=white] (2.5,76.030369) circle[radius=1.5pt];
+\draw[orange!75!black,fill=white] (3.75,75.859181) circle[radius=1.5pt];
+\draw[orange!75!black,fill=white] (5.0,75.864843) circle[radius=1.5pt];
+\end{scope}
+\draw[blue!70!black,thick] (3.4,-26)--(4.05,-26); \node[right] at (4.05,-26) {Shared};
+\draw[orange!75!black,thick,dashed] (6.7,-26)--(7.35,-26); \node[right] at (7.35,-26) {Frozen};
+\end{tikzpicture}
+\caption{Same controller, opposite ordering at low visual reliance. Vision-origin drift leaves proprioception unbiased; proprioceptive misgrounding biases the anchor used for visual recalibration. Values are means of 40 seed-level endpoint RMSEs in units of $10^{-3}$ simulated length units; paired uncertainty appears in Table~\ref{tab:closed}.}
+\label{fig:drifts}
+\end{figure}
+
+Full and half-converged misgrounding favor sharing in every seed at all five weights, for both constant and affine biases. In units of $10^{-3}$ simulated length units, the constant-offset RMS is 75.56; shared/frozen endpoint RMSE at $\alpha=.5$ is 5.85/76.03, and half calibration gives 20.10/57.24. This tests the different grounding source in the same simulated task, not the occurrence of such a bias in biological tissue.
+
+
+
+The static roll sweep fits affine $T$ in readout-output space on 600 calibration pairs. Pooled centered correlation at matched held-out poses falls from 1.00 to .50 at $60^\circ$; absolute errors and pose dependence are in the replication archive \cite{replication}.
+
+\paragraph{Partial transfer with learned alignment.} The 32 matched-pose probes per seed estimate gains and the sign of $2\alpha\mathbb E[b_ob_s]-\mathbb E[b_o^2]$. With learned $T$ and $30^\circ$ or $60^\circ$ camera roll, the sign predicts the better binary architecture in 233/240 seed-condition cases versus 182/240 for always freezing (6/6 vs 5/6 pooled conditions). The same 40 seeds are reused across six conditions, so the 240 comparisons are not independent. For the two $\alpha=.25$ rows, the measured pooled second moments make the boundary predict freezing by Cauchy--Schwarz. Geometry generates the covariance; it is not prescribed. MSE-based partial transfer beats both endpoints on average in every rolled condition, with all twelve paired 95\% intervals below zero. Its advantage and absolute accuracy decline with roll. At matched geometry, $c=\alpha$ cancels incremental drift at coincident poses analytically; the binary contrast at $\alpha=.5$ ties within uncertainty. The replication archive \cite{replication} contains the centered and off-operating-point comparisons.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+\multicolumn{8}{@{}l}{A. Vision-origin drift: physical endpoint RMSE}\\
+Roll ($^\circ$) & $\alpha$ & No drift & Frozen & Full & Partial & \shortstack{Partial $-$ frozen\\{[CI]}} & \shortstack{Partial $-$ full\\{[CI]}}\\
+\midrule
+$30$ & $0.25$ & $9.66$ & $20.78$ & $53.22$ & $14.34$ & $-6.44\;[-7.97,\,-4.90]$ & $-38.88\;[-45.45,\,-32.30]$ \\[1pt]
+$30$ & $0.5$ & $7.08$ & $36.46$ & $43.16$ & $21.22$ & $-15.24\;[-18.52,\,-11.96]$ & $-21.94\;[-25.94,\,-17.94]$ \\[1pt]
+$30$ & $0.75$ & $4.92$ & $53.58$ & $38.94$ & $30.04$ & $-23.54\;[-28.49,\,-18.59]$ & $-8.90\;[-11.26,\,-6.54]$ \\[1pt]
+$60$ & $0.25$ & $15.33$ & $24.39$ & $61.08$ & $21.91$ & $-2.48\;[-3.52,\,-1.44]$ & $-39.16\;[-46.31,\,-32.01]$ \\[1pt]
+$60$ & $0.5$ & $13.88$ & $38.94$ & $60.95$ & $33.04$ & $-5.90\;[-8.35,\,-3.45]$ & $-27.91\;[-33.54,\,-22.28]$ \\[1pt]
+$60$ & $0.75$ & $12.95$ & $55.44$ & $65.29$ & $46.30$ & $-9.13\;[-12.95,\,-5.32]$ & $-18.99\;[-23.86,\,-14.12]$ \\[1pt]
+$0^\ast$ & $0.25$ & $8.84$ & $20.34$ & $54.01$ & $8.84$ & $-11.51\;[-14.02,\,-8.99]$ & $-45.18\;[-53.36,\,-36.99]$ \\[1pt]
+$0^\ast$ & $0.5$ & $5.89$ & $36.18$ & $36.01$ & $5.89$ & $-30.29\;[-35.74,\,-24.83]$ & $-30.12\;[-35.54,\,-24.69]$ \\[1pt]
+$0^\ast$ & $0.75$ & $2.95$ & $53.37$ & $17.99$ & $2.95$ & $-50.42\;[-58.66,\,-42.17]$ & $-15.04\;[-17.74,\,-12.35]$ \\[1pt]
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{B. Calibration: self-to-other RMSE at $\kappa=.75$}\\
+Labels & Gain only & $W_0$ prior & Gain prior & Full prior & \shortstack{Gain $-$ $W_0$\\{[CI]}} & \shortstack{Gain $-$ full\\{[CI]}}\\
+\midrule
+$1$ & $48.20$ & $34.14$ & $26.09$ & $27.24$ & $-8.05\;[-14.19,\,-1.90]$ & $-1.15\;[-5.34,\,3.04]$ \\[1pt]
+$2$ & $47.63$ & $16.62$ & $12.66$ & $15.19$ & $-3.96\;[-7.12,\,-0.80]$ & $-2.53\;[-4.57,\,-0.49]$ \\[1pt]
+$4$ & $46.80$ & $7.86$ & $5.38$ & $5.84$ & $-2.48\;[-4.06,\,-0.90]$ & $-0.45\;[-1.02,\,0.12]$ \\[1pt]
+$8$ & $46.53$ & $4.62$ & $3.45$ & $3.57$ & $-1.18\;[-1.87,\,-0.49]$ & $-0.12\;[-0.39,\,0.14]$ \\[1pt]
+$32$ & $46.45$ & $1.67$ & $1.48$ & $1.44$ & $-0.19\;[-0.27,\,-0.11]$ & $0.04\;[-0.03,\,0.10]$ \\[1pt]
+\bottomrule
+\end{tabular}
+\caption{Mean RMSE and paired differences in units of $10^{-3}$ simulated length units (unadjusted 95\% intervals, 40 seeds). A: partial uses uncentered MSE gains on 32 independent zero-separation probes. $0^\circ$* is analytic $c=\alpha$; those seeds (8100+) differ from Table~\ref{tab:closed} (1000+). B: matched target-label budgets, with 32 additional source labels for transferred priors; frozen and full-transfer readouts without target labels give 69.23 and 62.17. Centered gains, both directions, other correlations and seed-level comparisons are available in the replication archive \cite{replication}.}
+\label{tab:partial}
+\end{table}
+
+At $\kappa=.75$, transferred priors improve calibration over $W_0$ at matched target budgets in both directions. The gain-scaled prior and full prior have overlapping paired uncertainty (difference interval includes zero in 9/10 comparisons); at $\kappa=0$ full transfer is worse and gain selection approaches the $W_0$ baseline. At $\kappa=1$ full transfer performs comparably or better. The transfer prior provides conditional label savings; estimating $c$ helps protect against mismatch. Source-label cost remains additional.
+
+\section{Discussion}
+The dual-purpose hypothesis links understanding others' intent to an error signal for evaluating one's own movement against a generated goal. Its distinctive empirical claim is causal reuse and coupled recalibration, including the predicted dependence on grounding and alignment. The cited neural evidence motivates discrete goal and epoch coding; the mathematical and simulated results concern graded task coordinates. Test~1 must establish graded progress coding before applying the quantitative model to mirror circuitry. Tests~3 and 4 address transfer and its causal necessity.
+
+A robot could use its learned goal encoder to transfer knowledge across tasks and learn from recorded observations of other robots' actions. Learning from their first-person sensory streams is a further, untested extension: it requires an account of actor identification and cross-agent alignment when the demonstrator is not visible. An unembodied agent might accelerate learning from recorded demonstrations, then calibrate the representation to its own body \cite{vpt,genie,lapa,r3m,vip}. A future test would compare shared and separate encoders at matched budgets, using independently grounded cross-embodiment outcomes to assess inference and self-control. Observations alone do not generally identify actuator dynamics. These extensions remain untested. The simulations use engineered disturbances, exact physical anchors where specified and a fixed controller. 
+
+\section*{Data and code availability}
+The replication archive, \emph{Mirror Neurons as Feedback and Target: Simulation Code and Data} \cite{replication}, contains the Python sources, pinned dependencies, seed-level outputs, analysis code, figures, tests, and reproduction instructions. The entire suite can be regenerated with \texttt{python verify.py --regenerate}. The paired intervals use the Student $t$ quantile at $n-1$ degrees of freedom. The software is licensed under MIT, and the original generated simulation data and figures under CC BY 4.0.
+
+\section*{AI use disclosure}
+Rasmus Groth originated the hypothesis and is the sole author. OpenAI ChatGPT (GPT-6.2, High/Extended) assisted with writing, formalization, literature searches, simulation and analysis. Anthropic Claude Opus 5.5 (Extreme) and Claude Fable 5.2 (Extra) assisted with critical review, supplementary simulations, derivations, reference checks and computational replication. Model identities and historical reasoning settings are as reported by the author. The replication archive documents the contributions, environments and AI-assisted reproducibility checks.
+
+\fontsize{9.5}{10.7}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\bibitem{meltzoff} Meltzoff, A. N. and Moore, M. K. (1997). Explaining facial imitation: A theoretical model. \emph{Early Development and Parenting}, 6, 179--192. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3953219/}{PMC3953219}.
+\bibitem{powers} Powers, W. T. (1973). \emph{Behavior: The Control of Perception}. Aldine.
+\bibitem{hommel} Hommel, B., M\"usseler, J., Aschersleben, G. and Prinz, W. (2001). The Theory of Event Coding (TEC): A framework for perception and action planning. \emph{Behavioral and Brain Sciences}, 24(5), 849--878. \href{https://pubmed.ncbi.nlm.nih.gov/12239891/}{PMID:12239891}.
+\bibitem{oztop} Oztop, E. and Arbib, M. A. (2002). Schema design and implementation of the grasp-related mirror neuron system. \emph{Biological Cybernetics}, 87, 116--140. \href{https://doi.org/10.1007/s00422-002-0318-1}{doi:10.1007/s00422-002-0318-1}.
+\bibitem{maranesi} Maranesi, M. et al. (2015). Processing of own hand visual feedback during object grasping in ventral premotor mirror neurons. \emph{Journal of Neuroscience}, 35, 11824--11829. \href{https://pubmed.ncbi.nlm.nih.gov/26311766/}{PMID:26311766}.
+\bibitem{wolpert} Wolpert, D. M., Ghahramani, Z. and Jordan, M. I. (1995). An internal model for sensorimotor integration. \emph{Science}, 269, 1880--1882. \href{https://doi.org/10.1126/science.7569931}{doi:10.1126/science.7569931}.
+\bibitem{wolpert2003} Wolpert, D. M., Doya, K. and Kawato, M. (2003). A unifying computational framework for motor control and social interaction. \emph{Philosophical Transactions of the Royal Society B}, 358, 593--602. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1693134/}{PMC1693134}.
+\bibitem{oztop2006} Oztop, E., Kawato, M. and Arbib, M. (2006). Mirror neurons and imitation: A computationally guided review. \emph{Neural Networks}, 19(3), 254--271. \href{https://pubmed.ncbi.nlm.nih.gov/16595172/}{PMID:16595172}.
+\bibitem{kilner} Kilner, J. M., Friston, K. J. and Frith, C. D. (2007). Predictive coding: an account of the mirror neuron system. \emph{Cognitive Processing}, 8, 159--166. \href{https://doi.org/10.1007/s10339-007-0170-2}{doi:10.1007/s10339-007-0170-2}.
+\bibitem{friston} Friston, K., Mattout, J. and Kilner, J. (2011). Action understanding and active inference. \emph{Biological Cybernetics}, 104, 137--160. \href{https://doi.org/10.1007/s00422-011-0424-z}{doi:10.1007/s00422-011-0424-z}.
+\bibitem{heyes} Heyes, C. (2010). Where do mirror neurons come from? \emph{Neuroscience and Biobehavioral Reviews}, 34(4), 575--583. \href{https://pubmed.ncbi.nlm.nih.gov/19914284/}{PMID:19914284}.
+\bibitem{cook} Cook, R., Bird, G., Catmur, C., Press, C. and Heyes, C. (2014). Mirror neurons: from origin to function. \emph{Behavioral and Brain Sciences}, 37(2), 177--192. \href{https://pubmed.ncbi.nlm.nih.gov/24775147/}{PMID:24775147}.
+\bibitem{catmur} Catmur, C., Walsh, V. and Heyes, C. (2007). Sensorimotor learning configures the human mirror system. \emph{Current Biology}, 17(17), 1527--1531. \href{https://pubmed.ncbi.nlm.nih.gov/17716898/}{PMID:17716898}.
+\bibitem{heyreview} Heyes, C. and Catmur, C. (2022). What happened to mirror neurons? \emph{Perspectives on Psychological Science}, 17(1), 153--168. \href{https://doi.org/10.1177/1745691621990638}{doi:10.1177/1745691621990638}.
+\bibitem{oh} Oh, H., Gentili, R. J., Reggia, J. A. and Contreras-Vidal, J. L. (2011). Learning of spatial relationships between observed and imitated actions allows invariant inverse computation in the frontal mirror neuron system. \emph{IEEE EMBC}, 4183--4186. \href{https://doi.org/10.1109/IEMBS.2011.6091038}{doi:10.1109/IEMBS.2011.6091038}.
+\bibitem{dawood2016} Dawood, F. and Loo, C. K. (2016). View-invariant visuomotor processing in computational mirror neuron system for humanoid. \emph{PLOS ONE}, 11(3), e0152003. \href{https://doi.org/10.1371/journal.pone.0152003}{doi:10.1371/journal.pone.0152003}. See \href{https://doi.org/10.1371/journal.pone.0154898}{correction}.
+\bibitem{mattar} Mattar, A. A. G. and Gribble, P. L. (2005). Motor learning by observing. \emph{Neuron}, 46(1), 153--160. \href{https://pubmed.ncbi.nlm.nih.gov/15820701/}{PMID:15820701}.
+\bibitem{brown} Brown, L. E., Wilson, E. T. and Gribble, P. L. (2009). Repetitive transcranial magnetic stimulation to the primary motor cortex interferes with motor learning by observing. \emph{Journal of Cognitive Neuroscience}, 21(5), 1013--1022. \href{https://pubmed.ncbi.nlm.nih.gov/18702578/}{PMID:18702578}.
+\bibitem{ong2010} Ong, N. T. and Hodges, N. J. (2010). Absence of after-effects for observers after watching a visuomotor adaptation. \emph{Experimental Brain Research}, 205(3), 325--334. \href{https://doi.org/10.1007/s00221-010-2366-4}{doi:10.1007/s00221-010-2366-4}.
+\bibitem{ongthesis} Ong, N. T. T. (2010). \emph{Visuomotor adaptation and observational practice}. MSc thesis, University of British Columbia. \href{https://hdl.handle.net/2429/22825}{hdl:2429/22825}.
+\bibitem{ong2012} Ong, N. T., Larssen, B. C. and Hodges, N. J. (2012). In the absence of physical practice, observation and imagery do not result in updating of internal models for aiming. \emph{Experimental Brain Research}, 218(1), 9--19. \href{https://doi.org/10.1007/s00221-011-2996-1}{doi:10.1007/s00221-011-2996-1}.
+\bibitem{rudisch} Rudisch, J., Holzhauer, L. K. H., Kravanja, K., Hamker, F. H. and Voelcker-Rehage, C. (2024). A systematic review of observational practice for adaptation of reaching movements. \emph{npj Science of Learning}, 9, 61. \href{https://doi.org/10.1038/s41539-024-00271-5}{doi:10.1038/s41539-024-00271-5}.
+\bibitem{downing} Downing, P. E., Jiang, Y., Shuman, M. and Kanwisher, N. (2001). A cortical area selective for visual processing of the human body. \emph{Science}, 293(5539), 2470--2473. \href{https://doi.org/10.1126/science.1063414}{doi:10.1126/science.1063414}.
+\bibitem{hammer} Demiris, Y. and Khadhouri, B. (2006). Hierarchical attentive multiple models for execution and recognition of actions. \emph{Robotics and Autonomous Systems}, 54, 361--369. \href{https://doi.org/10.1016/j.robot.2006.02.003}{doi:10.1016/j.robot.2006.02.003}.
+\bibitem{dawood} Dawood, F. and Loo, C. K. (2018). Developmental approach for behavior learning using primitive motion skills. \emph{International Journal of Neural Systems}, 28(4), 1750038. \href{https://pubmed.ncbi.nlm.nih.gov/29022403/}{PMID:29022403}.
+\bibitem{zahra} Zahra, O., Tolu, S., Zhou, P., Duan, A. and Navarro-Alarcon, D. (2022). A bio-inspired mechanism for learning robot motion from mirrored human demonstrations. \emph{Frontiers in Neurorobotics}, 16, 826410. \href{https://doi.org/10.3389/fnbot.2022.826410}{doi:10.3389/fnbot.2022.826410}.
+\bibitem{sermanet} Sermanet, P., Lynch, C., Chebotar, Y., Hsu, J., Jang, E., Schaal, S. and Levine, S. (2018). Time-contrastive networks: Self-supervised learning from video. \emph{IEEE International Conference on Robotics and Automation}. \href{https://arxiv.org/abs/1704.06888}{arXiv:1704.06888}.
+\bibitem{nair} Nair, A., Pong, V., Dalal, M., Bahl, S., Lin, S. and Levine, S. (2018). Visual reinforcement learning with imagined goals. \emph{Advances in Neural Information Processing Systems}, 31. \href{https://arxiv.org/abs/1807.04742}{arXiv:1807.04742}.
+\bibitem{her} Andrychowicz, M. et al. (2017). Hindsight experience replay. \emph{Advances in Neural Information Processing Systems}, 30. \href{https://arxiv.org/abs/1707.01495}{arXiv:1707.01495}.
+\bibitem{lynch} Lynch, C., Khansari, M., Xiao, T., Kumar, V., Tompson, J., Levine, S. and Sermanet, P. (2020). Learning latent plans from play. \emph{Proceedings of the Conference on Robot Learning}, PMLR 100, 1113--1132. \href{https://proceedings.mlr.press/v100/lynch20a.html}{PMLR}.
+\bibitem{goalseye} Ding, T. et al. (2022). GoalsEye: Learning High Speed Precision Table Tennis on a Physical Robot. \emph{IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}. \href{https://arxiv.org/abs/2210.03662}{arXiv:2210.03662}.
+\bibitem{ernst} Ernst, M. O. and Banks, M. S. (2002). Humans integrate visual and haptic information in a statistically optimal fashion. \emph{Nature}, 415, 429--433. \href{https://doi.org/10.1038/415429a}{doi:10.1038/415429a}.
+\bibitem{vanbeers} van Beers, R. J., Sittig, A. C. and Denier van der Gon, J. J. (1999). Integration of proprioceptive and visual position-information: An experimentally supported model. \emph{Journal of Neurophysiology}, 81(3), 1355--1364. \href{https://doi.org/10.1152/jn.1999.81.3.1355}{doi:10.1152/jn.1999.81.3.1355}.
+\bibitem{pomper} Pomper, J. K., Shams, M., Wen, S., Bunjes, F. and Thier, P. (2023). Non-shared coding of observed and executed actions prevails in macaque ventral premotor mirror neurons. \emph{eLife}, 12, e77513. \href{https://doi.org/10.7554/eLife.77513}{doi:10.7554/eLife.77513}.
+\bibitem{mukamel} Mukamel, R., Ekstrom, A. D., Kaplan, J., Iacoboni, M. and Fried, I. (2010). Single-neuron responses in humans during execution and observation of actions. \emph{Current Biology}, 20, 750--756. \href{https://pubmed.ncbi.nlm.nih.gov/20381353/}{PMID:20381353}.
+\bibitem{vpt} Baker, B. et al. (2022). Video PreTraining (VPT): Learning to act by watching unlabeled online videos. \emph{Advances in Neural Information Processing Systems}, 35. \href{https://arxiv.org/abs/2206.11795}{arXiv:2206.11795}.
+\bibitem{genie} Bruce, J. et al. (2024). Genie: Generative interactive environments. \emph{Proceedings of ICML}, PMLR 235, 4603--4623. \href{https://proceedings.mlr.press/v235/bruce24a.html}{PMLR}.
+\bibitem{r3m} Nair, S., Rajeswaran, A., Kumar, V., Finn, C. and Gupta, A. (2023). R3M: A universal visual representation for robot manipulation. \emph{Proceedings of the 6th Conference on Robot Learning}, PMLR 205, 892--909. \href{https://proceedings.mlr.press/v205/nair23a.html}{PMLR}.
+\bibitem{vip} Ma, Y. J. et al. (2023). VIP: Towards universal visual reward and representation via value-implicit pre-training. \emph{International Conference on Learning Representations}. \href{https://arxiv.org/abs/2210.00030}{arXiv:2210.00030}.
+\bibitem{lapa} Ye, S. et al. (2025). Latent action pretraining from videos. \emph{International Conference on Learning Representations}. \href{https://arxiv.org/abs/2410.11758}{arXiv:2410.11758}.
+\bibitem{landau} Landau, A. N. and Fries, P. (2012). Attention samples stimuli rhythmically. \emph{Current Biology}, 22(11), 1000--1004. \href{https://pubmed.ncbi.nlm.nih.gov/22633805/}{PMID:22633805}.
+\bibitem{fiebelkorn} Fiebelkorn, I. C., Saalmann, Y. B. and Kastner, S. (2013). Rhythmic sampling within and between objects despite sustained attention at a cued location. \emph{Current Biology}, 23(24), 2553--2558. \href{https://pubmed.ncbi.nlm.nih.gov/24316204/}{PMID:24316204}.
+\bibitem{cressman2010} Cressman, E. K. and Henriques, D. Y. P. (2010). Reach adaptation and proprioceptive recalibration following exposure to misaligned sensory input. \emph{Journal of Neurophysiology}, 103, 1888--1895. \href{https://doi.org/10.1152/jn.01002.2009}{doi:10.1152/jn.01002.2009}.
+\bibitem{hart2016} 't Hart, B. M. and Henriques, D. Y. P. (2016). Separating predicted and perceived sensory consequences of motor learning. \emph{PLOS ONE}, 11(9), e0163556. \href{https://doi.org/10.1371/journal.pone.0163556}{doi:10.1371/journal.pone.0163556}. See \href{https://doi.org/10.1371/journal.pone.0168825}{correction}.
+\bibitem{mostafa2019} Mostafa, A. A., 't Hart, B. M. and Henriques, D. Y. P. (2019). Motor learning without moving: Proprioceptive and predictive hand localization after passive visuoproprioceptive discrepancy training. \emph{PLOS ONE}, 14(8), e0221861. \href{https://doi.org/10.1371/journal.pone.0221861}{doi:10.1371/journal.pone.0221861}.
+\bibitem{glasserman} Glasserman, P. (2004). \emph{Monte Carlo Methods in Financial Engineering}. Springer, sec. 4.1. \href{https://doi.org/10.1007/978-0-387-21617-1}{doi:10.1007/978-0-387-21617-1}.
+\bibitem{todorov} Todorov, E. and Jordan, M. I. (2002). Optimal feedback control as a theory of motor coordination. \emph{Nature Neuroscience}, 5, 1226--1235. \href{https://doi.org/10.1038/nn963}{doi:10.1038/nn963}.
+\bibitem{umilta2001} Umilt\`a, M. A. et al. (2001). I know what you are doing: A neurophysiological study. \emph{Neuron}, 31(1), 155--165. \href{https://doi.org/10.1016/S0896-6273(01)00337-3}{doi:10.1016/S0896-6273(01)00337-3}.
+\bibitem{fogassi2005} Fogassi, L. et al. (2005). Parietal lobe: From action organization to intention understanding. \emph{Science}, 308(5722), 662--667. \href{https://doi.org/10.1126/science.1106138}{doi:10.1126/science.1106138}.
+\bibitem{umilta2008} Umilt\`a, M. A. et al. (2008). When pliers become fingers in the monkey motor system. \emph{PNAS}, 105(6), 2209--2213. \href{https://doi.org/10.1073/pnas.0705985105}{doi:10.1073/pnas.0705985105}.
+\bibitem{ferrari2005} Ferrari, P. F., Rozzi, S. and Fogassi, L. (2005). Mirror neurons responding to observation of actions made with tools in monkey ventral premotor cortex. \emph{Journal of Cognitive Neuroscience}, 17(2), 212--226. \href{https://doi.org/10.1162/0898929053124910}{doi:10.1162/0898929053124910}.
+\bibitem{horner2005} Horner, V. and Whiten, A. (2005). Causal knowledge and imitation/emulation switching in chimpanzees (\emph{Pan troglodytes}) and children (\emph{Homo sapiens}). \emph{Animal Cognition}, 8, 164--181. \href{https://doi.org/10.1007/s10071-004-0239-6}{doi:10.1007/s10071-004-0239-6}.
+\bibitem{mulliken2008} Mulliken, G. H., Musallam, S. and Andersen, R. A. (2008). Forward estimation of movement state in posterior parietal cortex. \emph{PNAS}, 105(24), 8170--8177. \href{https://doi.org/10.1073/pnas.0802602105}{doi:10.1073/pnas.0802602105}.
+\bibitem{miall2007} Miall, R. C., Christensen, L. O. D., Cain, O. and Stanley, J. (2007). Disruption of state estimation in the human lateral cerebellum. \emph{PLOS Biology}, 5(11), e316. \href{https://doi.org/10.1371/journal.pbio.0050316}{doi:10.1371/journal.pbio.0050316}.
+\bibitem{caggiano2011} Caggiano, V., Fogassi, L., Rizzolatti, G., Pomper, J. K., Thier, P., Giese, M. A. and Casile, A. (2011). View-based encoding of actions in mirror neurons of area F5 in macaque premotor cortex. \emph{Current Biology}, 21(2), 144--148. \href{https://doi.org/10.1016/j.cub.2010.12.022}{doi:10.1016/j.cub.2010.12.022}.
+\bibitem{mazurek2018} Mazurek, K. A., Rouse, A. G. and Schieber, M. H. (2018). Mirror neuron populations represent sequences of behavioral epochs during both execution and observation. \emph{Journal of Neuroscience}, 38(18), 4441--4455. \href{https://doi.org/10.1523/JNEUROSCI.3481-17.2018}{doi:10.1523/JNEUROSCI.3481-17.2018}.
+\bibitem{ninomiya2020} Ninomiya, T., Noritake, A., Kobayashi, K. and Isoda, M. (2020). A causal role for frontal cortico-cortical coordination in social action monitoring. \emph{Nature Communications}, 11, 5233. \href{https://doi.org/10.1038/s41467-020-19026-y}{doi:10.1038/s41467-020-19026-y}.
+\bibitem{bonaiuto} Bonaiuto, J. and Arbib, M. A. (2010). Extending the mirror neuron system model, II: What did I just do? A new role for mirror neurons. \emph{Biological Cybernetics}, 102(4), 341--359. \href{https://doi.org/10.1007/s00422-010-0371-0}{doi:10.1007/s00422-010-0371-0}.
+\bibitem{jiang2020} Jiang, X. et al. (2020). Structure in neural activity during observed and executed movements is shared at the neural population level, not in single neurons. \emph{Cell Reports}, 32(6), 108006. \href{https://doi.org/10.1016/j.celrep.2020.108006}{doi:10.1016/j.celrep.2020.108006}.
+\bibitem{hutchinson} Hutchinson, S., Hager, G. D. and Corke, P. I. (1996). A tutorial on visual servo control. \emph{IEEE Transactions on Robotics and Automation}, 12(5), 651--670. \href{https://doi.org/10.1109/70.538972}{doi:10.1109/70.538972}.
+\bibitem{sober2003} Sober, S. J. and Sabes, P. N. (2003). Multisensory integration during motor planning. \emph{Journal of Neuroscience}, 23(18), 6982--6992. \href{https://doi.org/10.1523/JNEUROSCI.23-18-06982.2003}{doi:10.1523/JNEUROSCI.23-18-06982.2003}.
+\bibitem{sober2005} Sober, S. J. and Sabes, P. N. (2005). Flexible strategies for sensory integration during motor planning. \emph{Nature Neuroscience}, 8, 490--497. \href{https://doi.org/10.1038/nn1427}{doi:10.1038/nn1427}.
+\bibitem{saito2005} Saito, N., Mushiake, H., Sakamoto, K., Itoyama, Y. and Tanji, J. (2005). Representation of immediate and final behavioral goals in the monkey prefrontal cortex during an instructed delay period. \emph{Cerebral Cortex}, 15(10), 1535--1546. \href{https://pubmed.ncbi.nlm.nih.gov/15703260/}{PMID:15703260}.
+\bibitem{replication} Groth, R. (2026). \emph{Mirror Neurons as Feedback and Target: Simulation Code and Data}. Replication archive, release 1.0. \href{https://doi.org/\archiveDOI}{doi:\archiveDOI}.
+\end{thebibliography}
+\end{document}

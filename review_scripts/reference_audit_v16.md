@@ -1,0 +1,13 @@
+# V16 reference record audit
+
+The supplied Fable review reports checking all 57 V15 reference records, with limitations described in `Fable_review_v15.md`. The writer checked the new references and the outstanding identifiers using web records; this is AI-assisted reference checking, not independent human review or a claim that every full paper was read.
+
+New references: [Bonaiuto & Arbib](https://pubmed.ncbi.nlm.nih.gov/20217428/), [Jiang et al.](https://pubmed.ncbi.nlm.nih.gov/32783934/), [Hutchinson et al.](https://doi.org/10.1109/70.538972), [Sober & Sabes 2003](https://www.jneurosci.org/content/23/18/6982), [Sober & Sabes 2005](https://doi.org/10.1038/nn1427), [Saito et al.](https://pubmed.ncbi.nlm.nih.gov/15703260/).
+
+Outstanding identifier record checks (V15 numbering): [4](https://pubmed.ncbi.nlm.nih.gov/12181587/), [6](https://pubmed.ncbi.nlm.nih.gov/7569931/), [11](https://pubmed.ncbi.nlm.nih.gov/19914284/), [13](https://pubmed.ncbi.nlm.nih.gov/17716898/), [17](https://pubmed.ncbi.nlm.nih.gov/15820701/), [18](https://pubmed.ncbi.nlm.nih.gov/18702578/), [21](https://pubmed.ncbi.nlm.nih.gov/22231560/), [24](https://doi.org/10.1016/j.robot.2006.02.003), [25](https://pubmed.ncbi.nlm.nih.gov/29022403/), [32](https://doi.org/10.1038/415429a), [33](https://pubmed.ncbi.nlm.nih.gov/10085361/), [36](https://arxiv.org/abs/2206.11795), [42](https://pubmed.ncbi.nlm.nih.gov/24316204/), [48](https://pubmed.ncbi.nlm.nih.gov/11498058/), [51](https://pubmed.ncbi.nlm.nih.gov/15811234/), [52](https://pubmed.ncbi.nlm.nih.gov/15549502/). [Pomper record](https://pubmed.ncbi.nlm.nih.gov/37458338/). Ong et al. retains the indexed title. GoalsEye includes the IROS proceedings reference.
+
+Errata: [Dawood & Loo](https://pmc.ncbi.nlm.nih.gov/articles/PMC4849573/) corrects funding information; ['t Hart & Henriques](https://pmc.ncbi.nlm.nih.gov/articles/PMC5167415/) corrects Table 1 presentation/order. Neither changes the specific claims about the cited methods in V16. The manuscript qualifies Mazurek et al. as evidence for trial epochs, leaving the subgoal interpretation open. Human verification is still required.
+
+## V17 follow-up
+
+The latest author-supplied AI review reports checks of all 63 V16 reference records, including the Saito et al. (2005) entry and the title/volume/pages of reference 21. In V17 the writer checked the GoalsEye title ([arXiv record](https://arxiv.org/abs/2210.03662)) and replaced the stray link label for Sober and Sabes (2003) with its [DOI](https://doi.org/10.1523/JNEUROSCI.23-18-06982.2003). These are AI-assisted checks, not independent human verification.
